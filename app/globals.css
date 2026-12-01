@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Self-hosted variable font (no CDN) ---------- */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  --canvas: 38 44% 97%;        /* warm paper */
+  --surface: 0 0% 100%;
+  --elevated: 38 40% 94%;
+  --ink: 227 100% 17%;         /* Melico navy, deepened for AA text */
+  --muted-ink: 227 20% 38%;
+  --line: 227 24% 88%;
+  --sun: 33 93% 54%;           /* #F7941E from the logo */
+  --sun-deep: 27 92% 34%;      /* AA-safe amber for text */
+  --navy: 227 100% 22%;        /* #001B72 */
+  --pos: 158 72% 30%;
+  --neg: 356 72% 44%;
+  --ring: 27 92% 40%;
+
+  --radius: 1.125rem;
+  --shadow-soft: 0 1px 2px hsl(var(--navy) / 0.04), 0 12px 32px -12px hsl(var(--navy) / 0.16);
+  --grain-opacity: 0.035;
+  --nav-h: 4.5rem;
+
+  /* one motion language */
+  --ease-sun: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-1: 140ms;
+  --dur-2: 240ms;
+  --dur-3: 420ms;
+  --dur-4: 720ms;
+}
+
+[data-theme="dark"] {
+  --canvas: 228 60% 5%;
+  --surface: 228 44% 9%;
+  --elevated: 228 38% 13%;
+  --ink: 38 40% 96%;
+  --muted-ink: 227 18% 66%;
+  --line: 227 30% 20%;
+  --sun: 33 93% 56%;
+  --sun-deep: 33 95% 62%;
+  --navy: 221 74% 62%;
+  --pos: 158 62% 52%;
+  --neg: 356 82% 66%;
+  --ring: 33 93% 60%;
+  --shadow-soft: 0 1px 2px hsl(0 0% 0% / 0.4), 0 16px 40px -16px hsl(0 0% 0% / 0.7);
+  --grain-opacity: 0.05;
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--line));
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 1.5rem);
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: "ss01" on, "tnum" on;
+    text-rendering: optimizeLegibility;
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: hsl(var(--sun) / 0.35);
+    color: hsl(var(--ink));
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* numbers read as numbers */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  input, select, textarea, button {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-7 lg:px-10;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[0.78rem] font-semibold tracking-wide text-sun-deep;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply block h-1.5 w-1.5 rounded-full bg-sun;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-lift;
+  }
+  .card-hover {
+    @apply transition duration-300 ease-sun hover:-translate-y-1 hover:shadow-lift-lg;
+  }
+  .glass {
+    background: hsl(var(--surface) / 0.72);
+    backdrop-filter: blur(18px) saturate(1.6);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    border: 1px solid hsl(var(--ink) / 0.08);
+  }
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute bottom-0 start-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-300 ease-sun;
+  }
+  .link-underline:hover::after {
+    @apply origin-left scale-x-100;
+  }
+}
+
+@layer utilities {
+  /* grain: one tiny inline SVG, no network request */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 0;
+  }
+  .mesh {
+    background-image:
+      radial-gradient(60% 55% at 82% 8%, hsl(var(--sun) / 0.28), transparent 62%),
+      radial-gradient(50% 45% at 12% 22%, hsl(var(--navy) / 0.22), transparent 60%),
+      radial-gradient(70% 60% at 50% 100%, hsl(var(--sun) / 0.1), transparent 70%);
+  }
+  .text-gradient {
+    background: linear-gradient(96deg, hsl(var(--ink)) 18%, hsl(var(--sun-deep)) 92%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  [data-theme="dark"] .text-gradient {
+    background: linear-gradient(96deg, hsl(var(--ink)) 10%, hsl(var(--sun)) 88%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hairline-top {
+    box-shadow: inset 0 1px 0 hsl(var(--ink) / 0.06);
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  }
+  .section-y {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* ---------- Page transitions (View Transitions API) ---------- */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: vt-out var(--dur-2) var(--ease-sun) both;
+}
+::view-transition-new(root) {
+  animation: vt-in var(--dur-3) var(--ease-sun) both;
+}
+@keyframes vt-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* ---------- Reveal on scroll (CSS-only, no JS cost) ---------- */
+/* Gated on .js so content stays visible when JS never runs. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--dur-4) var(--ease-sun), transform var(--dur-4) var(--ease-sun);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Motion respect ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  [data-reveal], .js [data-reveal] { opacity: 1; transform: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* ---------- Scrollbar ---------- */
+@supports (scrollbar-width: thin) {
+  html { scrollbar-width: thin; scrollbar-color: hsl(var(--ink) / 0.25) transparent; }
+}
