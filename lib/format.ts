@@ -3,7 +3,7 @@ const faNF0 = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 });
 
 /** Persian digits. */
 export const faNum = (n: number, fraction = 0) =>
-  (fraction > 0 ? new Intl.NumberFormat("fa-IR", { maximumFractionDigits: fraction }) : faNF).format(n);
+  (fraction > 0 ? new Intl.NumberFormat("fa-IR", { maximumFractionDigits: fraction }) : faNF0).format(n);
 
 /** 1,200,000 -> «۱٫۲۰۰٫۰۰۰ تومان» */
 export const toman = (n: number) => `${faNF0.format(Math.round(n))} تومان`;
@@ -13,7 +13,6 @@ export function compactToman(n: number) {
   const abs = Math.abs(n);
   if (abs >= 1_000_000_000) return `${faNum(n / 1_000_000_000, 1)} میلیارد`;
   if (abs >= 1_000_000) return `${faNum(n / 1_000_000, 1)} میلیون`;
-  if (abs >= 1_000) return `${faNum(n / 1_000, 0)} هزار`;
   return faNum(n);
 }
 

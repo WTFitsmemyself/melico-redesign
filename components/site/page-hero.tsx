@@ -4,6 +4,8 @@ import { cn } from "@/lib/cn";
 import { Icon } from "@/components/ui/icons";
 
 /** Shared opening for inner pages: one eyebrow, one promise, optional aside. */
+const px = (v: number) => Math.round(v * 100) / 100; // stable SSR/CSR attribute strings
+
 export function PageHero({
   eyebrow,
   title,
@@ -56,10 +58,10 @@ export function PageHero({
           return (
             <line
               key={i}
-              x1={100 + Math.cos(a) * 58}
-              y1={100 + Math.sin(a) * 58}
-              x2={100 + Math.cos(a) * 96}
-              y2={100 + Math.sin(a) * 96}
+              x1={px(100 + Math.cos(a) * 58)}
+              y1={px(100 + Math.sin(a) * 58)}
+              x2={px(100 + Math.cos(a) * 96)}
+              y2={px(100 + Math.sin(a) * 96)}
               stroke="currentColor"
               strokeWidth={i % 3 === 0 ? 5 : 2}
               strokeLinecap="round"

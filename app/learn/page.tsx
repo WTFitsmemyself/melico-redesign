@@ -23,7 +23,7 @@ export default function LearnPage() {
         }
         lead="بیمه و سرمایه‌گذاری زبان خودشان را دارند. اینجا همان زبان را ساده می‌کنیم؛ بدون توصیه خرید و بدون وعده سود."
         aside={
-          <div className="rounded-2xl border border-line bg-surface/80 p-5 shadow-lift backdrop-blur">
+          <div className="rounded-2xl border border-line bg-surface p-5 shadow-lift">
             <p className="text-[0.8rem] font-bold text-ink">از کجا شروع کنم؟</p>
             <ol className="mt-3 space-y-2.5 text-[0.78rem] text-muted">
               {[

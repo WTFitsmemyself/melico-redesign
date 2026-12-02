@@ -77,7 +77,7 @@ export function MarketBoard() {
                 <p className="mt-1 text-[0.68rem] text-muted">شاخص کل و قیمت‌ها ساختگی‌اند — فقط برای نمایش رابط.</p>
               </div>
               <div className="text-start">
-                <p dir="ltr" className="tnum text-[1.15rem] font-extrabold text-ink">۲,۴۸۰,۳۱۲</p>
+                <p dir="ltr" className="tnum text-[1.15rem] font-extrabold text-ink">{faNum(2480312)}</p>
                 <p className="mt-0.5 text-[0.7rem] font-bold text-pos">+۰٫۶۲٪</p>
               </div>
             </div>

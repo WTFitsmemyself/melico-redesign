@@ -31,9 +31,9 @@ export default function SupportPage() {
             پشت هر تماس.
           </>
         }
-        lead="برای سوال درباره بیمه‌نامه، تمدید یا خسارت، راه‌های زیر سریع‌ترین‌اند. ساعات پاسخ‌گویی، شنبه تا چهارشنبه."
+        lead="برای سوال درباره بیمه‌نامه، تمدید یا خسارت، راه‌های زیر سریع‌ترین‌اند. ساعات پاسخ‌گویی ۸ تا ۱۶ است."
         aside={
-          <div className="rounded-2xl border border-line bg-surface/80 p-5 shadow-lift backdrop-blur">
+          <div className="rounded-2xl border border-line bg-surface p-5 shadow-lift">
             <p className="text-[0.8rem] font-bold text-ink">تماس مستقیم</p>
             <a href={company.phoneHref} dir="ltr" className="tnum mt-2 block text-[1.4rem] font-extrabold text-ink hover:text-sun-deep">
               {company.phone}

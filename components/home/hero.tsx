@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { company, trustItems } from "@/lib/api";
@@ -10,7 +10,8 @@ import { Icon } from "@/components/ui/icons";
 import { Magnetic } from "@/components/ui/magnetic";
 import { QuickQuote } from "./quick-quote";
 
-const WORDS = ["آرامش", "فردا", "خانواده", "بازنشستگی"];
+const WORDS = ["آرامش", "خانواده", "فردا", "آینده"];
+const px = (v: number) => Math.round(v * 100) / 100; // stable SSR/CSR attribute strings
 
 export function Hero() {
   const [i, setI] = useState(0);
@@ -36,10 +37,10 @@ export function Hero() {
           return (
             <line
               key={k}
-              x1={300 + Math.cos(a) * 150}
-              y1={300 + Math.sin(a) * 150}
-              x2={300 + Math.cos(a) * 290}
-              y2={300 + Math.sin(a) * 290}
+              x1={px(300 + Math.cos(a) * 150)}
+              y1={px(300 + Math.sin(a) * 150)}
+              x2={px(300 + Math.cos(a) * 290)}
+              y2={px(300 + Math.sin(a) * 290)}
               stroke="currentColor"
               strokeWidth={k % 3 === 0 ? 10 : 4}
               strokeLinecap="round"
@@ -58,19 +59,16 @@ export function Hero() {
           <h1 id="hero-title" className="mt-5 text-display-xl text-ink" data-reveal style={{ ["--reveal-delay" as string]: "60ms" }}>
             بیمه‌ای برای
             <br className="hidden sm:block" />{" "}
-            <span className="relative inline-flex h-[1.12em] min-w-[4.6em] items-end overflow-hidden align-bottom">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={WORDS[i]}
-                  initial={{ y: "100%", opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: "-100%", opacity: 0 }}
-                  transition={{ duration: 0.62, ease: EASE }}
-                  className="text-gradient inline-block whitespace-nowrap"
-                >
-                  {WORDS[i]}
-                </motion.span>
-              </AnimatePresence>
+            <span className="relative inline-flex h-[1.15em] min-w-[5.2em] items-end overflow-hidden align-bottom">
+              <motion.span
+                key={WORDS[i]}
+                initial={{ y: "105%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.62, ease: EASE }}
+                className="text-gradient inline-block whitespace-nowrap"
+              >
+                {WORDS[i]}
+              </motion.span>
             </span>
           </h1>
 

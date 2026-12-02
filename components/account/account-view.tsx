@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { holdings, policies, type Policy } from "@/lib/api";
-import { daysUntil, digitsEn, faNum, jalali, maskPhone, toman } from "@/lib/format";
+import { daysUntil, digitsEn, digitsFa, faNum, jalali, maskPhone, toman } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Badge, ChangePill, DemoTag } from "@/components/ui/badge";
@@ -126,7 +126,7 @@ export function AccountView() {
             ) : (
               <form onSubmit={verify} className="mt-6 space-y-4" noValidate>
                 <p className="rounded-xl bg-elevated/70 p-3 text-[0.76rem] text-muted">
-                  کد نمایشی برای <span className="tnum font-bold text-ink">{maskPhone(digitsEn(phone))}</span>{" "}
+                  کد نمایشی برای <span className="tnum font-bold text-ink">{digitsFa(maskPhone(digitsEn(phone)))}</span>{" "}
                   <DemoTag label="۱۲۳۴۵" />
                 </p>
                 <Field
@@ -339,7 +339,7 @@ function PolicyCard({ p }: { p: Policy }) {
           <dt className="text-muted">قسط</dt>
           <dd className="tnum mt-0.5 font-bold text-ink">
             {toman(p.premium)}
-            <span className="text-[0.62rem] font-medium text-muted"> /{p.frequency === "monthly" ? "ماه" : "سال"}</span>
+            <span className="text-[0.62rem] font-medium text-muted"> {p.frequency === "monthly" ? "ماهانه" : "سالانه"}</span>
           </dd>
         </div>
         <div>

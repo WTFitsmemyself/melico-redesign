@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero, Breadcrumb } from "@/components/site/page-hero";
 import { MarketBoard } from "@/components/invest/market-board";
 import { Badge, DemoTag } from "@/components/ui/badge";
+import { faNum } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "سرمایه‌گذاری و بازار",
@@ -24,14 +25,14 @@ export default function InvestPage() {
         }
         lead="سهام، صندوق سهامی، درآمد ثابت و طلا و نقره — با برچسب ریسک روی هر محصول و هشدار شفاف. همه داده‌های این صفحه نمایشی‌اند."
         aside={
-          <div className="rounded-2xl border border-line bg-surface/80 p-5 shadow-lift backdrop-blur">
+          <div className="rounded-2xl border border-line bg-surface p-5 shadow-lift">
             <div className="flex items-center justify-between">
               <p className="text-[0.8rem] font-bold text-ink">وضعیت بازار</p>
               <Badge tone="pos">نمایشی باز</Badge>
             </div>
             <dl className="mt-4 space-y-2.5 text-[0.8rem]">
               {[
-                ["شاخص کل", "۲,۴۸۰,۳۱۲"],
+                ["شاخص کل", faNum(2480312)],
                 ["تغییر امروز", "+۰٫۶۲٪"],
                 ["نمادهای فعال", "۱۰"],
                 ["ساعت معاملات", "۹:۰۰ تا ۱۲:۳۰"],

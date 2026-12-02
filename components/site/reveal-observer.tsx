@@ -22,9 +22,14 @@ export function RevealObserver() {
     );
     const scan = () => document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)").forEach((el) => io.observe(el));
     scan();
+    // Safety net: never leave content invisible if the observer misbehaves.
+    const fallback = window.setTimeout(() => {
+      document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)").forEach((el) => el.classList.add("is-in"));
+    }, 2500);
     const mo = new MutationObserver(scan);
     mo.observe(document.body, { childList: true, subtree: true });
     return () => {
+      window.clearTimeout(fallback);
       io.disconnect();
       mo.disconnect();
     };

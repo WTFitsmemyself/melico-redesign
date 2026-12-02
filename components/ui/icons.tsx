@@ -68,6 +68,8 @@ export function Icon({
 }
 
 /** Melico mark, redrawn as a sun + sprout (not the official logo file). */
+const px = (v: number) => Math.round(v * 100) / 100; // stable SSR/CSR attribute strings
+
 export function BrandMark({ className = "size-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
@@ -83,10 +85,10 @@ export function BrandMark({ className = "size-9" }: { className?: string }) {
         return (
           <line
             key={i}
-            x1={20 + Math.cos(a) * 13}
-            y1={20 + Math.sin(a) * 13}
-            x2={20 + Math.cos(a) * 18.5}
-            y2={20 + Math.sin(a) * 18.5}
+            x1={px(20 + Math.cos(a) * 13)}
+            y1={px(20 + Math.sin(a) * 13)}
+            x2={px(20 + Math.cos(a) * 18.5)}
+            y2={px(20 + Math.sin(a) * 18.5)}
             stroke="url(#brandSun)"
             strokeWidth="2.6"
             strokeLinecap="round"
